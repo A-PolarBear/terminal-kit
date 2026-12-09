@@ -1,0 +1,95 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Terminal Kit — Daytime Theme: Soft Pastel Tints (Capsule style)
+# Designed for light backgrounds (e.g. Catppuccin Latte #eff1f5) with zero neon glare.
+
+add_newline = true
+scan_timeout = 30
+command_timeout = 500
+
+format = """
+$os\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$conda\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = 'day_soft_pastel'
+
+[palettes.day_soft_pastel]
+host_bg   = '#e6e2f2'
+host_fg   = '#5e448a'
+dir_bg    = '#dce7f5'
+dir_fg    = '#2b4f82'
+git_bg    = '#f2ead6'
+git_fg    = '#785719'
+dirty_bg  = '#f1dfe3'
+dirty_fg  = '#8f3f52'
+conda_bg  = '#dcece7'
+conda_fg  = '#235e56'
+py_bg     = '#dfede2'
+py_fg     = '#2d633b'
+muted     = '#7c8196'
+ok        = '#3b7a4a'
+err       = '#b55464'
+
+[os]
+disabled = true
+
+[hostname]
+ssh_only = false
+trim_at = '.'
+format = '[](fg:host_bg)[󰌽 $hostname](bg:host_bg fg:host_fg)[](fg:host_bg) '
+
+[directory]
+truncation_length = 3
+truncation_symbol = '…/'
+read_only = ' 󰌾'
+format = '[](fg:dir_bg)[󰉋 $path$read_only](bg:dir_bg fg:dir_fg bold)[](fg:dir_bg) '
+
+[git_branch]
+symbol = ''
+format = '[](fg:git_bg)[$symbol $branch](bg:git_bg fg:git_fg bold)[](fg:git_bg) '
+
+[git_status]
+# Fast on shared network storage (NFS/GPFS/Lustre); renders only when repo is dirty
+disabled = false
+stashed = ''
+format = '([](fg:dirty_bg)[$all_status$ahead_behind](bg:dirty_bg fg:dirty_fg)[](fg:dirty_bg) )'
+ahead = '↑${count}'
+behind = '↓${count}'
+diverged = '⇕↑${ahead_count}↓${behind_count}'
+modified = '*${count}'
+staged = '+${count}'
+untracked = '?${count}'
+deleted = '✘${count}'
+conflicted = '!${count}'
+
+[python]
+symbol = ''
+detect_extensions = []
+detect_files = ['pyproject.toml', 'requirements.txt', 'setup.py', '.python-version']
+format = '[](fg:py_bg)[$symbol $version( \($virtualenv\))](bg:py_bg fg:py_fg)[](fg:py_bg) '
+
+[conda]
+symbol = ''
+ignore_base = false
+format = '[](fg:conda_bg)[$symbol $environment](bg:conda_bg fg:conda_fg)[](fg:conda_bg) '
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+format = '[⏱ $duration](fg:muted) '
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:ok)'
+error_symbol = '[❯](bold fg:err)'
+vimcmd_symbol = '[❮](bold fg:ok)'

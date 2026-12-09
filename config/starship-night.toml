@@ -1,0 +1,94 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Terminal Kit — Nighttime Theme: Catppuccin Mocha (Capsule style)
+# Designed for dark backgrounds (#1e1e2e).
+
+add_newline = true
+scan_timeout = 30
+command_timeout = 500
+
+format = """
+$os\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$conda\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = 'night_mocha'
+
+[palettes.night_mocha]
+host_bg   = '#313244'
+host_fg   = '#cba6f7'
+dir_bg    = '#89b4fa'
+dir_fg    = '#11111b'
+git_bg    = '#f9e2af'
+git_fg    = '#11111b'
+dirty_bg  = '#f38ba8'
+dirty_fg  = '#11111b'
+conda_bg  = '#94e2d5'
+conda_fg  = '#11111b'
+py_bg     = '#a6e3a1'
+py_fg     = '#11111b'
+muted     = '#6c7086'
+ok        = '#a6e3a1'
+err       = '#f38ba8'
+
+[os]
+disabled = true
+
+[hostname]
+ssh_only = false
+trim_at = '.'
+format = '[](fg:host_bg)[󰌽 $hostname](bg:host_bg fg:host_fg)[](fg:host_bg) '
+
+[directory]
+truncation_length = 3
+truncation_symbol = '…/'
+read_only = ' 󰌾'
+format = '[](fg:dir_bg)[󰉋 $path$read_only](bg:dir_bg fg:dir_fg bold)[](fg:dir_bg) '
+
+[git_branch]
+symbol = ''
+format = '[](fg:git_bg)[$symbol $branch](bg:git_bg fg:git_fg bold)[](fg:git_bg) '
+
+[git_status]
+disabled = false
+stashed = ''
+format = '([](fg:dirty_bg)[$all_status$ahead_behind](bg:dirty_bg fg:dirty_fg)[](fg:dirty_bg) )'
+ahead = '↑${count}'
+behind = '↓${count}'
+diverged = '⇕↑${ahead_count}↓${behind_count}'
+modified = '*${count}'
+staged = '+${count}'
+untracked = '?${count}'
+deleted = '✘${count}'
+conflicted = '!${count}'
+
+[python]
+symbol = ''
+detect_extensions = []
+detect_files = ['pyproject.toml', 'requirements.txt', 'setup.py', '.python-version']
+format = '[](fg:py_bg)[$symbol $version( \($virtualenv\))](bg:py_bg fg:py_fg)[](fg:py_bg) '
+
+[conda]
+symbol = ''
+ignore_base = false
+format = '[](fg:conda_bg)[$symbol $environment](bg:conda_bg fg:conda_fg)[](fg:conda_bg) '
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+format = '[⏱ $duration](fg:muted) '
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:ok)'
+error_symbol = '[❯](bold fg:err)'
+vimcmd_symbol = '[❮](bold fg:ok)'
